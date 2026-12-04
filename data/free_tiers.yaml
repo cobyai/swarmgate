@@ -1,0 +1,45 @@
+# swarmgate free-capacity registry
+# One entry per (provider, model, account) free source. Entries are added
+# only after being verified by a maintainer; free tiers change often, so
+# treat every entry as a hint and re-verify with the provider.
+# Scheduling reads reset_hours + priority: soonest reset burns first.
+
+- name: CodeBuddy DeepSeek Flash (acct 1)
+  provider: CodeBuddy
+  model: deepseek-v4.1-flash
+  quota: free during promo period
+  reset: daily-activity
+  reset_hours: 24
+  verified: 2026-12-05
+  priority: 10
+  notes: Account credits refill 100/month plus 30/day for any daily activity; free-model calls did not consume credits during the promo period (verified 2026-12-03 to 2026-12-04).
+
+- name: CodeBuddy DeepSeek Flash (acct 2)
+  provider: CodeBuddy
+  model: deepseek-v4.1-flash
+  quota: free during promo period
+  reset: daily-activity
+  reset_hours: 24
+  verified: 2026-12-05
+  priority: 11
+  notes: Second account, separate quota pool; keep both accounts active daily.
+
+- name: CodeBuddy GLM Flash
+  provider: CodeBuddy
+  model: glm-5.3-flash
+  quota: free during promo period
+  reset: daily-activity
+  reset_hours: 24
+  verified: 2026-12-05
+  priority: 20
+  notes: Useful as an independent second opinion for cross-checking drafts.
+
+- name: OpenRouter free models
+  provider: OpenRouter
+  model: openrouter/free
+  quota: 50 requests/day, 1000 requests/day after 10 USD lifetime purchases
+  reset: daily
+  reset_hours: 24
+  verified: 2026-12-05
+  priority: 30
+  notes: 20 requests/minute cap; the free model lineup rotates frequently.
