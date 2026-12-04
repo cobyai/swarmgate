@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swarmgate"
+version = "0.1.0"
+description = "Dispatch tasks to cheap/free models, reject failures at the gate, keep the receipts."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["llm", "agents", "orchestration", "code-generation", "free-tier"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+swarmgate = "swarmgate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["swarmgate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
