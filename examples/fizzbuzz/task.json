@@ -1,1 +1,14 @@
-{"acceptance_cmd":"python -m pytest tests/ -q","budget":{"max_cost_usd":0,"max_retries":2,"max_seconds":300},"id":"fizzbuzz-001","inputs":["spec.md"],"spec":"Write solution.py exposing fizzbuzz(n) exactly as specified in spec.md.","title":"Implement fizzbuzz(n)"}
+{
+  "acceptance_cmd": "python3 -m unittest discover -s tests -t . -v",
+  "budget": {
+    "max_cost_usd": 0,
+    "max_retries": 2,
+    "max_seconds": 300
+  },
+  "id": "fizzbuzz-001",
+  "inputs": [
+    "spec.md"
+  ],
+  "spec": "Write solution.py exposing fizzbuzz(n) exactly as specified in spec.md.",
+  "title": "Implement fizzbuzz(n)"
+}

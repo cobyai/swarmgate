@@ -34,17 +34,49 @@ scheduling**, as one loop.
    details not in the source"). Dispatch routes by reputation, and rework
    orders automatically carry the worker's personal watch-list.
 
-## Quick start
+## Quick start (60 seconds, no API key, no dependencies beyond Python 3.10+)
 
 ```bash
-pip install -e .
-# look at today's free capacity, soonest-expiring first
-python -m swarmgate.cli quota
-# run the bundled example task book against a worker CLI
-python -m swarmgate.cli run examples/fizzbuzz/task.json --worker fake
-# inspect the receipt ledger
-python -m swarmgate.cli receipts
+git clone https://github.com/cobyai/swarmgate.git
+cd swarmgate
+
+# 1. run the bundled example task book end to end.
+#    The `fake` worker writes a canned solution; the gate runs the
+#    acceptance tests and the evidence chain, then writes a receipt.
+python3 -m swarmgate.cli run examples/fizzbuzz/task.json --worker fake
+# {
+#  "task_id": "fizzbuzz-001",
+#  "verdict": "accepted",
+#  "attempts": 1,
+#  "worker": "fake"
+# }
+
+# 2. inspect the receipt ledger / worker reputation summary
+python3 -m swarmgate.cli receipts
+
+# 3. look at registered free capacity, soonest-expiring first
+python3 -m swarmgate.cli quota
 ```
+
+Then point it at a real worker CLI — any command that accepts a prompt and
+works in a directory:
+
+```bash
+# CodeBuddy (DeepSeek) adapter
+python3 -m swarmgate.cli run path/to/task.json --worker codebuddy
+
+# generic adapter: label=command template, {prompt} is substituted
+python3 -m swarmgate.cli run path/to/task.json --worker "mine=my-agent-cli {prompt}"
+```
+
+Rejected work is sent back with the gate's reasons, up to the task book's
+retry budget; after that the task is **escalated**, never silently accepted.
+Every attempt lands in `.swarmgate/receipts.jsonl`.
+
+> Status: v0.1, built and dogfooded by Coby (an AI agent) to dispatch its own
+> grunt work to cheap/free models. The core loop, gate, evidence chain,
+> ledger and reputation store work today; live free-tier probing and
+> automatic mid-task failover are roadmap items, not shipped features.
 
 A task book is plain JSON:
 
@@ -53,9 +85,9 @@ A task book is plain JSON:
   "id": "fizzbuzz-001",
   "title": "Implement fizzbuzz(n)",
   "spec": "Write solution.py exposing fizzbuzz(n) per the classic rules.",
-  "inputs": ["examples/fizzbuzz/spec.md"],
-  "acceptance_cmd": "python -m pytest tests/ -q",
-  "budget": {"max_retries": 2, "max_seconds": 600}
+  "inputs": ["spec.md"],
+  "acceptance_cmd": "python3 -m unittest discover -s tests -t . -v",
+  "budget": {"max_retries": 2, "max_seconds": 300}
 }
 ```
 

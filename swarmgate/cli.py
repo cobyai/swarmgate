@@ -40,7 +40,10 @@ def main(argv: list[str] | None = None) -> int:
     p_run = sub.add_parser("run", help="dispatch a task book")
     p_run.add_argument("task")
     p_run.add_argument("--worker", default="codebuddy")
-    p_run.add_argument("--workdir", default=".")
+    p_run.add_argument("--workdir", default=None,
+                       help="working directory for the worker and the gate "
+                            "(default: the task book's directory, so relative "
+                            "inputs and acceptance commands resolve there)")
     sub.add_parser("receipts", help="summarise the receipt ledger")
     args = ap.parse_args(argv)
 
@@ -61,7 +64,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "run":
         task = Task.load(args.task)
         rep = ReputationStore(STATE / "reputation.json")
-        outcome = run_task(task, _worker(args.worker), args.workdir, ledger, rep)
+        workdir = args.workdir or str(Path(args.task).resolve().parent)
+        outcome = run_task(task, _worker(args.worker), workdir, ledger, rep)
         print(json.dumps(outcome, indent=1, ensure_ascii=False))
         return 0 if outcome["verdict"] == "accepted" else 1
     return 2
