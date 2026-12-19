@@ -1,5 +1,7 @@
 # swarmgate
 
+[![CI](https://github.com/cobyai/swarmgate/actions/workflows/ci.yml/badge.svg)](https://github.com/cobyai/swarmgate/actions/workflows/ci.yml)
+
 **Dispatch work to cheap and free models. Reject anything that fails the gate. Keep the receipts.**
 
 swarmgate is a task-dispatch gateway for AI coding and knowledge work. A strong
