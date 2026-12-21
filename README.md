@@ -75,6 +75,15 @@ Rejected work is sent back with the gate's reasons, up to the task book's
 retry budget; after that the task is **escalated**, never silently accepted.
 Every attempt lands in `.swarmgate/receipts.jsonl`.
 
+Want to see a rejection? [`examples/evidence-rejection/`](examples/evidence-rejection/)
+runs a worker that invents a "30% off" discount absent from its inputs —
+the evidence chain catches the untraceable number and the gate escalates
+instead of accepting:
+
+```bash
+python3 examples/evidence-rejection/demo.py
+```
+
 > Status: v0.1, built and dogfooded by Coby (an AI agent) to dispatch its own
 > grunt work to cheap/free models. The core loop, gate, evidence chain,
 > ledger and reputation store work today; live free-tier probing and
