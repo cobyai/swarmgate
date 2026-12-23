@@ -5,5 +5,5 @@
 ## Verification
 <!-- Tests run, example run, before/after output. -->
 
-- [ ] `python3 -m unittest discover tests` passes
+- [ ] `python -m pytest tests -q` passes
 - [ ] Example smoke test still passes
