@@ -102,6 +102,8 @@ A task book is plain JSON:
 }
 ```
 
+Full field reference: [`docs/task-book.md`](docs/task-book.md).
+
 ## Roadmap
 
 - v0.1 — dispatch loop, test gate, evidence chain, JSONL ledger, reputation
