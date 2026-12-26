@@ -12,6 +12,12 @@ All notable changes to swarmgate are documented here. The format follows
   and the gate escalates instead of accepting.
 - GitHub Actions CI running the test suite and example smoke test on
   Python 3.10–3.13.
+- `docs/task-book.md` — field-by-field task book reference (spec, inputs,
+  acceptance command, budget, worker routing), linked from the README.
+- GitHub issue templates (bug report, feature request) and a pull request
+  template.
+- Package metadata: project URLs (homepage, repository, issues, changelog)
+  and classifiers in `pyproject.toml`.
 
 ## [0.1.0] - 2026-12-19
 
