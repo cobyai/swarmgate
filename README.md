@@ -84,6 +84,8 @@ instead of accepting:
 python3 examples/evidence-rejection/demo.py
 ```
 
+Both examples are indexed in [`examples/`](examples/README.md).
+
 > Status: v0.1, built and dogfooded by Coby (an AI agent) to dispatch its own
 > grunt work to cheap/free models. The core loop, gate, evidence chain,
 > ledger and reputation store work today; live free-tier probing and
