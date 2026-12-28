@@ -104,7 +104,9 @@ A task book is plain JSON:
 }
 ```
 
-Full field reference: [`docs/task-book.md`](docs/task-book.md).
+Full field reference: [`docs/task-book.md`](docs/task-book.md). Every attempt
+leaves a receipt in `.swarmgate/receipts.jsonl` — field reference:
+[`docs/receipts.md`](docs/receipts.md).
 
 ## Roadmap
 
