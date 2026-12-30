@@ -107,7 +107,8 @@ A task book is plain JSON:
 Full field reference: [`docs/task-book.md`](docs/task-book.md). Every attempt
 leaves a receipt in `.swarmgate/receipts.jsonl` — field reference:
 [`docs/receipts.md`](docs/receipts.md). How fact-checking works, and where it
-stops: [`docs/evidence-chain.md`](docs/evidence-chain.md).
+stops: [`docs/evidence-chain.md`](docs/evidence-chain.md). The free-capacity
+registry format and burn order: [`docs/quota.md`](docs/quota.md).
 
 ## Roadmap
 
