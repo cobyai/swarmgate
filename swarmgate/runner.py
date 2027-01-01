@@ -22,6 +22,8 @@ def flaw_tags_from_reasons(reasons: list[str]) -> list[str]:
             tags.append("fabricates-numbers")
         elif "acceptance command" in r:
             tags.append("fails-acceptance")
+        elif r.startswith("worker "):
+            tags.append("worker-crashes")
     return sorted(set(tags))
 
 
@@ -42,6 +44,16 @@ def run_task(task: Task, worker: WorkerAdapter, workdir: str | Path,
         attempts += 1
         result = worker.run(task, workdir, extra_instructions=notes)
         verdict = judge(task, workdir, result.output_text)
+        if result.exit_code != 0:
+            # A crashed or timed-out worker must not be accepted on the
+            # strength of files an earlier attempt left in the workdir.
+            detail = result.error or "no error output"
+            if result.exit_code is None:
+                reason = f"worker timed out: {detail}"
+            else:
+                reason = f"worker exited with code {result.exit_code}: {detail}"
+            verdict.passed = False
+            verdict.reasons = [reason, *verdict.reasons]
         if verdict.passed:
             ledger.append(task.id, worker.name, "accepted",
                           duration_s=result.duration_s, usage=result.usage,

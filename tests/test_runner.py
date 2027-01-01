@@ -24,3 +24,22 @@ def test_reject_then_escalate(tmp_path):
     verdicts = [e["verdict"] for e in led.read_all()]
     assert verdicts == ["rejected", "escalated"]
     assert rep.stats("fake")["flaws"].get("fails-acceptance") == 2
+
+
+def test_crashed_worker_not_accepted_on_stale_files(tmp_path):
+    from swarmgate.dispatch import WorkerAdapter, WorkerResult
+
+    class CrashingWorker(WorkerAdapter):
+        name = "crasher"
+
+        def run(self, task, workdir, extra_instructions=""):
+            return WorkerResult(worker=self.name, exit_code=137,
+                                error="killed")
+
+    led, rep = Ledger(tmp_path / "l.jsonl"), ReputationStore(tmp_path / "r.json")
+    # acceptance passes (stale workdir), but the worker itself crashed
+    out = run_task(_book("true", retries=0), CrashingWorker(),
+                   tmp_path / "w", led, rep)
+    assert out["verdict"] == "escalated"
+    assert any("worker exited with code 137" in r for r in out["reasons"])
+    assert rep.stats("crasher")["flaws"].get("worker-crashes") == 1
