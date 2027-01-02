@@ -20,3 +20,12 @@ def test_evidence_blocks_fabricated_output(tmp_path):
     r = judge(t, tmp_path, "Summary: 77 users.")
     assert not r.passed
     assert any("77" in reason for reason in r.reasons)
+
+
+def test_missing_input_file_fails_gate(tmp_path):
+    # Declared source absent: evidence chain is unverifiable, so the gate
+    # must reject even when the output makes no numeric/URL claims.
+    t = _task("true", inputs=["missing.md"])
+    r = judge(t, tmp_path, "done, no claims")
+    assert not r.passed
+    assert any("missing.md" in reason for reason in r.reasons)

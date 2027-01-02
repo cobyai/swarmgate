@@ -56,6 +56,12 @@ def judge(task: Task, workdir: str | Path, output_text: str,
             p = Path(workdir) / rel
             if p.exists():
                 corpus.append(p.read_text(encoding="utf-8", errors="replace"))
+            else:
+                # A declared source that is not there means the evidence
+                # chain cannot be checked at all — never silently pass
+                # just because the output happened to make no claims.
+                result.passed = False
+                reasons.append(f"evidence: input file missing: {rel}")
         rep = check_output(output_text, corpus)
         result.evidence = rep
         reasons += rep.reasons()
